@@ -6,7 +6,7 @@
     "license": "LGPL-3",
     "author": "TechCARE Ltd",
     "website": "https://techcareltd.wordpress.com/",
-    "depends": ["base", "contacts"],
+    "depends": ["base", "contacts", "mail"],
     "data": [
         "security/techcare_security.xml",
         "security/ir.model.access.csv",
