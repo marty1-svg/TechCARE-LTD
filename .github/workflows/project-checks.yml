@@ -1,0 +1,34 @@
+name: TechCARE project checks
+
+on:
+  push:
+    branches: ["main", "feature/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python files
+        run: python -m compileall -q techcare_platform
+      - name: Validate development container JSON
+        run: python -m json.tool .devcontainer/devcontainer.json > /dev/null
+      - name: Validate project metadata
+        run: python -c "import tomllib; tomllib.load(open('pyproject.toml', 'rb'))"
+      - name: Check required project files
+        run: |
+          test -f README.md
+          test -f docs/architecture.md
+          test -f docs/implementation-roadmap.md
+          test -f techcare_platform/hooks.py
+          test -f scripts/bootstrap_codespace.sh
