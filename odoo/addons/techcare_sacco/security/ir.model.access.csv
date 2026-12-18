@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_techcare_sacco_member_user,sacco member user,model_techcare_sacco_member,techcare_core.group_techcare_user,1,1,1,0
+access_techcare_sacco_member_manager,sacco member manager,model_techcare_sacco_member,techcare_core.group_techcare_manager,1,1,1,1
