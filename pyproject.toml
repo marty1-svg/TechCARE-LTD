@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "techcare-platform"
+version = "0.0.1"
+description = "Business systems extensions and workflows for TechCARE Ltd."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "TechCARE Ltd", email = "carnegiemarty47@gmail.com" }]
+
+[tool.setuptools.packages.find]
+include = ["techcare_platform*"]
