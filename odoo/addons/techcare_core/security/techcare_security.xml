@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_techcare_user" model="res.groups">
+        <field name="name">TechCARE User</field>
+        <field name="category_id" ref="base.module_category_services"/>
+    </record>
+
+    <record id="group_techcare_manager" model="res.groups">
+        <field name="name">TechCARE Manager</field>
+        <field name="category_id" ref="base.module_category_services"/>
+        <field name="implied_ids" eval="[(4, ref('group_techcare_user'))]"/>
+    </record>
+
+    <record id="rule_techcare_client_company" model="ir.rule">
+        <field name="name">TechCARE clients: allowed companies only</field>
+        <field name="model_id" ref="model_techcare_client"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
