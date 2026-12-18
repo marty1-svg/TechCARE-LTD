@@ -14,7 +14,6 @@ class TechcareSaccoMember(models.Model):
         "res.company", required=True, default=lambda self: self.env.company, index=True
     )
     join_date = fields.Date(default=fields.Date.context_today)
-    national_id_last4 = fields.Char(string="ID last 4 digits", size=4, groups="techcare_core.group_techcare_manager")
     state = fields.Selection(
         [("pending", "Pending"), ("active", "Active"), ("suspended", "Suspended"), ("exited", "Exited")],
         default="pending",
